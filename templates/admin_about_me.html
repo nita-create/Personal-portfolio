@@ -1,0 +1,144 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Manage About Me{% endblock %}
+
+{% block page_title %}Manage About Me Section{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Update About Me Information</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name" 
+                                       name="name" value="{{ info.name if info else '' }}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="role" class="form-label">Professional Role</label>
+                                <input type="text" class="form-control" id="role" 
+                                       name="role" value="{{ info.role if info else '' }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="about_me" class="form-label">About Me Description</label>
+                        <textarea class="form-control" id="about_me" name="about_me" 
+                                  rows="6" required>{{ info.about_me if info else '' }}</textarea>
+                        <div class="form-text">Write a compelling description about yourself, your journey, and your professional expertise.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="banner" class="form-label">Banner Image URL</label>
+                        <input type="text" class="form-control" id="banner" 
+                               name="banner" value="{{ info.banner_image if info else '' }}">
+                        <div class="form-text">Enter the URL for your banner image. Recommended size: 1920x400px</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="profile_pic" class="form-label">Profile Picture URL</label>
+                        <input type="text" class="form-control" id="profile_pic" 
+                               name="profile_pic" value="{{ info.profile_pic if info else '' }}">
+                        <div class="form-text">Enter the URL for your profile picture. Recommended size: 400x400px</div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="linkedin" class="form-label">LinkedIn Profile</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fab fa-linkedin"></i></span>
+                                    <input type="url" class="form-control" id="linkedin" 
+                                           name="linkedin" value="{{ info.linkedin if info else '' }}"
+                                           placeholder="https://linkedin.com/in/yourprofile">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="github" class="form-label">GitHub Profile</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fab fa-github"></i></span>
+                                    <input type="url" class="form-control" id="github" 
+                                           name="github" value="{{ info.github if info else '' }}"
+                                           placeholder="https://github.com/yourusername">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if info and (info.banner_image or info.profile_pic) %}
+        <div class="card mt-4">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Current Images</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% if info.banner_image %}
+                    <div class="col-md-8 mb-3">
+                        <h5>Banner Image</h5>
+                        <img src="{{ info.banner_image }}" alt="Banner" class="img-fluid rounded">
+                    </div>
+                    {% endif %}
+                    
+                    {% if info.profile_pic %}
+                    <div class="col-md-4 mb-3">
+                        <h5>Profile Picture</h5>
+                        <img src="{{ info.profile_pic }}" alt="Profile" class="img-fluid rounded-circle">
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.25rem rgba(74, 144, 226, 0.25);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 150px;
+    }
+
+    .input-group-text {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+    }
+
+    .btn-lg {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    .rounded-circle {
+        border: 3px solid var(--primary-color);
+        padding: 3px;
+    }
+</style>
+{% endblock %}

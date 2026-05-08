@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block title %}Contact - Nita Chroun Portfolio{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header bg-gradient-primary text-white py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-12 text-center" data-aos="fade-up">
+        <h1 class="display-4 fw-bold mb-3">Get In Touch</h1>
+        <p class="lead mb-0">Let's discuss your next project</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="row">
+      <!-- Contact Form -->
+      <div class="col-lg-8 mb-5 mb-lg-0" data-aos="fade-right">
+        <div class="contact-card">
+          <h3 class="mb-4">Send Me a Message</h3>
+          
+          {% if request.args.get('success') == 'true' %}
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i> Your message has been sent successfully!
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          {% elif request.args.get('error') %}
+          <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i> {{ request.args.get('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          {% endif %}
+          
+          <form action="{{ url_for('contact_page') }}" method="POST" class="contact-form">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="name">Your Name *</label>
+                  <input type="text" class="form-control" id="name" name="name" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="email">Your Email *</label>
+                  <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" class="form-control" id="subject" name="subject">
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Your Message *</label>
+              <textarea class="form-control" id="message" name="message" rows="6" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit">
+              <i class="fas fa-paper-plane me-2"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Contact Information -->
+      <div class="col-lg-4" data-aos="fade-left">
+        <div class="contact-info-card mb-4">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h5 class="contact-label">Email</h5>
+          <p class="contact-value">nita.chroun168@gmail.com</p>
+        </div>
+        
+        <div class="contact-info-card mb-4">
+          <div class="contact-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h5 class="contact-label">Phone</h5>
+          <p class="contact-value">+855 88 412 7266 </p>
+        </div>
+        
+        <div class="contact-info-card mb-4">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <h5 class="contact-label">Location</h5>
+          <p class="contact-value">Phnom Penh, Cambodia</p>
+        </div>
+        
+        <!-- Social Links -->
+        <div class="social-card">
+          <h5 class="mb-3">Connect With Me</h5>
+          <div class="social-links-contact">
+            <a href="#" class="social-link-contact" title="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="#" class="social-link-contact" title="LinkedIn">
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="#" class="social-link-contact" title="Twitter">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="social-link-contact" title="Facebook">
+              <i class="fab fa-facebook"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map Section (Optional) -->
+<section class="map-section">
+  <div class="container-fluid p-0">
+    <div class="map-placeholder">
+      <div class="map-overlay">
+        <div class="map-content">
+          <i class="fas fa-map-marked-alt fa-3x text-white mb-3"></i>
+          <h3 class="text-white">Located in Phnom Penh</h3>
+          <p class="text-white-50">Available for freelance and full-time opportunities</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  
+  
+.page-header {
+  padding-top: 100px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.contact-info-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.contact-info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.contact-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+}
+
+.contact-label {
+  font-weight: 600;
+  color: var(--dark-color);
+  margin-bottom: 0.5rem;
+}
+
+.contact-value {
+  color: var(--text-light);
+  margin: 0;
+}
+
+.social-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.social-links-contact {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.social-link-contact {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(102, 126, 234, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-link-contact:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.map-section {
+  position: relative;
+  height: 400px;
+}
+
+.map-placeholder {
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+}
+
+.map-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-content {
+  text-align: center;
+}
+</style>
+{% endblock %}

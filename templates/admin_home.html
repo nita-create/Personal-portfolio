@@ -1,0 +1,135 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block page_title %}Welcome to Your Portfolio Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Profile Card -->
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Update Profile</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Your Name</label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               value="{{ info.name if info else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Professional Role</label>
+                        <input type="text" class="form-control" id="role" name="role" 
+                               value="{{ info.role if info else '' }}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="banner" class="form-label">Banner Image URL</label>
+                        <input type="text" class="form-control" id="banner" name="banner" 
+                               value="{{ info.banner_image if info else '' }}">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="col-md-8">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card bg-primary text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-project-diagram fa-2x mb-2"></i>
+                        <h5 class="card-title">Projects</h5>
+                        <p class="display-6 mb-0">{{ projects|length if projects else 0 }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card bg-success text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-code fa-2x mb-2"></i>
+                        <h5 class="card-title">Skills</h5>
+                        <p class="display-6 mb-0">{{ skills|length if skills else 0 }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card bg-info text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-envelope fa-2x mb-2"></i>
+                        <h5 class="card-title">Messages</h5>
+                        <p class="display-6 mb-0">{{ messages|length if messages else 0 }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Quick Actions</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <a href="{{ url_for('admin_projects') }}" class="btn btn-outline-primary w-100 h-100 py-4">
+                            <i class="fas fa-project-diagram fa-2x d-block mb-2"></i>
+                            Manage Projects
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{{ url_for('admin_skills') }}" class="btn btn-outline-success w-100 h-100 py-4">
+                            <i class="fas fa-code fa-2x d-block mb-2"></i>
+                            Manage Skills
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{{ url_for('admin_about_me') }}" class="btn btn-outline-info w-100 h-100 py-4">
+                            <i class="fas fa-user fa-2x d-block mb-2"></i>
+                            Update About Me
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{{ url_for('admin_contact') }}" class="btn btn-outline-warning w-100 h-100 py-4">
+                            <i class="fas fa-envelope fa-2x d-block mb-2"></i>
+                            Contact Settings
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .btn-outline-primary,
+    .btn-outline-success,
+    .btn-outline-info,
+    .btn-outline-warning {
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .btn-outline-primary:hover,
+    .btn-outline-success:hover,
+    .btn-outline-info:hover,
+    .btn-outline-warning:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .card {
+        transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+</style>
+{% endblock %}
